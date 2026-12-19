@@ -8,7 +8,7 @@
 | Versión | 2.0 — Open Spec (transición de stack: SPA React + Supabase → monolito Rails 8.1) |
 | Estado | Definición inicial |
 | Repositorio | `git@github.com:yvalenta/advance_fitness_app.git` — nuevo, construido de cero |
-| Stack | Rails 8.1.3 · Ruby 4.0.5 · PostgreSQL 17 · Hotwire · Tailwind · Pundit · Solid stack |
+| Stack | Rails 8.1.4 · Ruby 4.0.10 · PostgreSQL 17 · Hotwire · Tailwind · Pundit · Solid stack |
 | Entorno local | dip 8 + Docker Compose (`dip provision`, `dip rails s`, `dip test`) |
 | Actualizado | Julio 2026 |
 | Documento de referencia | Restaurante Resplandor POS — SDD v1.0 · [`docs/rails8_analysis.md`](./docs/rails8_analysis.md) |
@@ -128,8 +128,8 @@ Monolito Rails con **cero dependencias de Node** (importmap + binario standalone
 
 | Tecnología | Versión | Rol | Notas |
 |---|---|---|---|
-| Ruby | 4.0.5 | Lenguaje | `.ruby-version`; YJIT + jemalloc en contenedores (ZJIT disponible pero experimental — se activará en 4.1) |
-| Rails | 8.1.3 | Framework full-stack | `rails new … --database=postgresql --css=tailwind --asset-pipeline=propshaft --javascript=importmap` |
+| Ruby | 4.0.10 | Lenguaje | `.ruby-version`; YJIT + jemalloc en contenedores (ZJIT disponible pero experimental — se activará en 4.1) |
+| Rails | 8.1.4 | Framework full-stack | `rails new … --database=postgresql --css=tailwind --asset-pipeline=propshaft --javascript=importmap` |
 | PostgreSQL | 17 | Base de datos única | Docker Compose en desarrollo/test; datos anidados en JSONB |
 | Propshaft | — | Asset pipeline | Sin transpilación; assets con digest |
 | importmap-rails | — | JavaScript sin build | Los módulos JS se sirven tal cual; **no hay `package.json`** |
@@ -743,7 +743,7 @@ Estas decisiones están cerradas. Reabrirlas durante el MVP genera deuda técnic
 
 | Decisión | Valor | Por qué |
 |---|---|---|
-| Framework | Rails 8.1 monolito (Ruby 4.0.5) | Un solo lenguaje para dominio server-side; auth, jobs, cache y cable incluidos |
+| Framework | Rails 8.1 monolito (Ruby 4.0.10) | Un solo lenguaje para dominio server-side; auth, jobs, cache y cable incluidos |
 | Frontend | Hotwire (Turbo + Stimulus) + importmap — **sin Node, sin bundler JS** | Server-rendered; cero build step de JavaScript |
 | Estilos | Tailwind CSS v4 (`tailwindcss-rails`, binario standalone) | Tokens CSS-first en `@theme`; mismos tokens de la v1.x |
 | Componentes UI | DaisyUI 5 (CSS-only, vendored — sin Node) | Look tipo shadcn en clases CSS puras; Stimulus cubre el rol de Alpine.js y ActiveModel el de zod |

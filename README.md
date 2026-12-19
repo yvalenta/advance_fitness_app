@@ -10,8 +10,8 @@ Aplicación web integral de gestión de gimnasio: membresías y control de acces
 
 | Tecnología | Versión | Rol |
 |---|---|---|
-| **Ruby** | **4.0.5** | Lenguaje (imagen Docker `ruby:4.0.5-slim`) |
-| **Rails** | **8.1.3** | Framework full-stack (monolito server-rendered) |
+| **Ruby** | **4.0.10** | Lenguaje (imagen Docker `ruby:4.0.10-slim`) |
+| **Rails** | **8.1.4** | Framework full-stack (monolito server-rendered) |
 | **PostgreSQL** | 17 | Base de datos única (también para jobs, cache y cable) |
 | **Hotwire** (Turbo + Stimulus) + importmap | — | Interactividad sin build de JS (sin Node) |
 | **Propshaft** | — | Asset pipeline moderno (reemplaza Sprockets) |
@@ -42,7 +42,7 @@ Aplicación web integral de gestión de gimnasio: membresías y control de acces
 ## Requisitos
 
 Solo **Docker** y **dip** (`gem install dip`). No necesitas Ruby ni Postgres en tu máquina.  
-El host puede correr Ruby 3.4.5 (solo para `dip`); la app vive en Ruby **4.0.5** dentro del contenedor.
+El host puede correr Ruby 3.4.5 (solo para `dip`); la app vive en Ruby **4.0.10** dentro del contenedor.
 
 ---
 
