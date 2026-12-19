@@ -9,8 +9,13 @@
 # de la app pasan al túnel nuevo del homelab). Ver tareas/2026-10-12-salir-de-lightsail.md
 # en nomicheck_ops.
 #
-# Secretos: para este destino Kamal lee .kamal/secrets.homelab (NO .kamal/secrets),
-# y ese archivo NO existe a propósito: sin él `-d homelab` falla cerrado.
+# Secretos: para este destino Kamal lee .kamal/secrets.homelab (NO .kamal/secrets).
+# Hasta el 2026-12-17 ese archivo no existía a propósito, para que `-d homelab`
+# fallara cerrado. Desde entonces existe SIN VERSIONAR (va en .git/info/exclude):
+# es la copia de .kamal/secrets con una sola línea distinta — DATABASE_URL sale de
+# ENSAYO_DATABASE_URL en .env (la base de ensayo advance-ensayo-db del homelab) y
+# rechaza cualquier valor que diga "supabase". Si falta la variable, DATABASE_URL
+# queda vacío: Kamal NO aborta, pero Rails no arranca y no toca producción.
 # Un symlink a .kamal/secrets daría el DATABASE_URL de PRODUCCIÓN al homelab, y
 # la revisión adversarial del 2026-10-12 (13 hallazgos, todos en pie) lo marcó
 # crítico: con Lightsail sirviendo habría DOS instancias contra el mismo pooler de
@@ -23,8 +28,10 @@
 #       apuntando a la base real: el deploy del homelab es entonces el corte.
 # Antes de (b), comparar `git diff --stat <sha vivo>..HEAD -- db/`: si hay
 # migraciones pendientes, van primero a Lightsail.
-# Además, en cualquier caso: `bundle install` (bin/kamal no arranca en este
-# checkout) y, antes del corte, copiar el volumen advance_fitness_app_storage
+# Además, en cualquier caso: `kamal` (el de la gema suelta, 2.12.0 como el
+# Gemfile.lock; `bin/kamal` no arranca en el host sin `bundle`, que el CLAUDE.md
+# prohíbe) con LANG/LC_ALL en UTF-8 — sin eso net-ssh revienta leyendo
+# ~/.ssh/config — y, antes del corte, copiar el volumen advance_fitness_app_storage
 # (6,6 MB: logos y portadas) de Lightsail al homelab.
 #
 # Cuando Lightsail se apague, este archivo se promueve: estas dos líneas pasan a
