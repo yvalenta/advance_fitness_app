@@ -1,5 +1,14 @@
 class AddBatchesToSolidQueue < ActiveRecord::Migration[7.1]
   def change
+    # Base nueva: en producción las cuatro bases lógicas comparten UNA física y
+    # su schema_migrations, así que db:prepare da la base "queue" por creada y
+    # corre esto ANTES de cargar el esquema base — no hay solid_queue_jobs que
+    # alterar y el arranque reventaba (medido el 2026-12-18 en el ensayo del
+    # homelab). No se hace nada: db:cargar_esquemas_solid (lib/tasks/
+    # esquemas_solid.rake) carga después db/queue_schema.rb, que ya trae todo
+    # lo de abajo. En una base existente la tabla está y esto sigue igual.
+    return unless table_exists?(:solid_queue_jobs)
+
     # Fresh installs create all of this with the base schema, so skip
     # anything that already exists
     add_column :solid_queue_jobs, :batch_id, :bigint, if_not_exists: true
